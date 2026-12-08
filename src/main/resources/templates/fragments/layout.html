@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+
+<!-- HEAD: dipanggil dengan ~{fragments/layout :: head('Judul Halaman')} -->
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title} + ' | SIMAHASISWA'">SIMAHASISWA</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<!-- NAVBAR: dipanggil dengan ~{fragments/layout :: navbar('list')} atau navbar('baru') -->
+<nav th:fragment="navbar(active)" class="navbar">
+    <div class="navbar-inner">
+        <a th:href="@{/mahasiswa}" class="brand">
+            <div class="brand-logo">🎓</div>
+            <span class="brand-text">SIMAHASISWA</span>
+        </a>
+        <ul class="nav-links">
+            <li><a th:href="@{/mahasiswa}" th:classappend="${active == 'list'} ? 'active'">Beranda</a></li>
+            <li><a th:href="@{/mahasiswa/baru}" th:classappend="${active == 'baru'} ? 'active'">Tambah Data</a></li>
+        </ul>
+    </div>
+</nav>
+
+<footer th:fragment="footer" class="footer">
+    &copy; 2026 SIMAHASISWA &bull; Praktikum Pemrograman Platform Khusus &bull; Politeknik Statistika STIS
+</footer>
+
+</body>
+</html>

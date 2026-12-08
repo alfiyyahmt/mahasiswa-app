@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Form Mahasiswa')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar('baru')}"></nav>
+
+<main class="container">
+    <div class="page-header">
+        <div>
+            <h1 th:text="${formTitle}">Form Mahasiswa</h1>
+            <p>Lengkapi semua data di bawah ini.</p>
+        </div>
+    </div>
+
+    <div class="card form-card">
+        <form th:action="@{/mahasiswa}" th:object="${mahasiswa}" method="post">
+
+            <div class="form-group">
+                <label for="nim">NIM</label>
+                <input type="text" id="nim" th:field="*{nim}" placeholder="Contoh: 2301001">
+                <small class="error" th:if="${#fields.hasErrors('nim')}" th:errors="*{nim}"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="nama">Nama</label>
+                <input type="text" id="nama" th:field="*{nama}" placeholder="Nama lengkap">
+                <small class="error" th:if="${#fields.hasErrors('nama')}" th:errors="*{nama}"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="jurusan">Jurusan</label>
+                <input type="text" id="jurusan" th:field="*{jurusan}" placeholder="Contoh: Komputasi Statistik">
+                <small class="error" th:if="${#fields.hasErrors('jurusan')}" th:errors="*{jurusan}"></small>
+            </div>
+
+            <div class="form-group">
+                <label for="tanggalLahir">Tanggal Lahir</label>
+                <input type="date" id="tanggalLahir" th:field="*{tanggalLahir}">
+                <small class="error" th:if="${#fields.hasErrors('tanggalLahir')}" th:errors="*{tanggalLahir}"></small>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Simpan</button>
+                <a th:href="@{/mahasiswa}" class="btn btn-light">Batal</a>
+            </div>
+        </form>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

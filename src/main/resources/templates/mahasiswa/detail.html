@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Detail Mahasiswa')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar('list')}"></nav>
+
+<main class="container">
+    <div class="card detail-card">
+        <div class="avatar" th:text="${#strings.substring(mahasiswa.nama, 0, 1).toUpperCase()}">A</div>
+        <div class="detail-name" th:text="${mahasiswa.nama}">Nama</div>
+        <div class="detail-sub" th:text="${mahasiswa.nim}">NIM</div>
+
+        <div class="detail-row"><span>NIM</span><span th:text="${mahasiswa.nim}"></span></div>
+        <div class="detail-row"><span>Nama</span><span th:text="${mahasiswa.nama}"></span></div>
+        <div class="detail-row"><span>Jurusan</span><span th:text="${mahasiswa.jurusan}"></span></div>
+        <div class="detail-row"><span>Tanggal Lahir</span><span th:text="${mahasiswa.tanggalLahir}"></span></div>
+
+        <div class="detail-actions">
+            <a th:href="@{/mahasiswa}" class="btn btn-light">Kembali</a>
+            <a th:href="@{/mahasiswa/{nim}/edit(nim=${mahasiswa.nim})}" class="btn btn-primary">Edit</a>
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>
